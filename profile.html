@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kora Books – Profile</title>
+<style>
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #fafafa;
+    color: #333;
+}
+
+header {
+    background: #26264F;
+    color: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header .logo {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.nav-links ul li {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-links ul li:hover {
+    opacity: 0.6;
+}
+
+.nav-links ul li img.guest {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#guestContainer {
+    position: relative;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 120px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    flex-direction: column;
+    z-index: 10;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.profile-dropdown a:hover {
+    background: #f1f1f1;
+}
+
+.container {
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.container h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button.save-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button.save-btn:hover {
+    opacity: 0.8;
+}
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 120px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    flex-direction: column;
+    z-index: 10;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.profile-dropdown a:hover {
+    background: #f0f0f0;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Kora Books</div>
+    <div class="nav-links">
+        <ul>
+            <li onclick="window.location='index.html'">Home</li>
+            <li onclick="window.location='sell.html'">Sell Books</li>
+            <li onclick="window.location='notes.html'">Notes</li>
+            <li id="guestContainer">
+    <img class="guest" src="https://i.pinimg.com/originals/02/72/35/02723528ae01d17bbf67ccf6b8da8a6b.jpg" onclick="toggleDropdown()">
+    <div class="profile-dropdown" id="profileDropdown">
+        <a href="profile.html">Profile</a>
+        <a href="login.html">Logout</a>
+    </div>
+</li>
+
+        </ul>
+    </div>
+</header>
+
+
+
+<script>
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+}
+
+function logout() {
+    alert("Logged out!");
+    window.location = "index.html";
+}
+
+document.addEventListener("click", function(event) {
+    const container = document.getElementById("guestContainer");
+    const dropdown = document.getElementById("profileDropdown");
+    if (!container.contains(event.target)) {
+        dropdown.style.display = "none";
+    }
+});
+
+function saveProfile() {
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if (!username || !email || !password) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const profile = { username, email, password };
+    localStorage.setItem("userProfile", JSON.stringify(profile));
+    alert("Profile saved successfully!");
+}
+
+// Load saved profile if exists
+window.onload = function() {
+    const profile = JSON.parse(localStorage.getItem("userProfile"));
+    if (profile) {
+        document.getElementById("username").value = profile.username;
+        document.getElementById("email").value = profile.email;
+        document.getElementById("password").value = profile.password;
+    }
+}
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+}
+
+document.addEventListener("click", function(e) {
+    const container = document.getElementById("guestContainer");
+    const dropdown = document.getElementById("profileDropdown");
+    if (!container.contains(e.target)) {
+        dropdown.style.display = "none";
+    }
+});
+
+</script>
+
+</body>
+</html>
